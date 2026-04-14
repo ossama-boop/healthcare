@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Health Profile</title>
+  <link rel="stylesheet" href="health-profile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="menu-icon" onclick="toggleSidebar()">
+  <i class="fas fa-bars"></i>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <ul>
+    <li><a href="page5.html">🧮 Calories Calculator</a></li>
+    <li><a href="page6.html">💧 Water Reminder</a></li>
+    <li><a href="page8.html">📝 Quiz</a></li>
+  </ul>
+</div>
+  <div class="container">
+    <div class="form-box">
+      <h1><i class="fas fa-user-circle"></i> Health Profile</h1>
+      <form>
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" required>
+
+        <label for="height">Height (cm):</label>
+        <input type="number" id="height" name="height" required>
+
+        <label for="weight">Weight (kg):</label>
+        <input type="number" id="weight" name="weight" required>
+
+        <label for="activity">Daily Activity Level:</label>
+        <select id="activity" name="activity" required>
+          <option value="">Select</option>
+          <option value="low">Low (Sedentary)</option>
+          <option value="moderate">Moderate (Light exercise)</option>
+          <option value="high">High (Active/Workout)</option>
+        </select>
+
+        <label for="goal">Health Goal:</label>
+        <select id="goal" name="goal" required>
+          <option value="">Select</option>
+          <option value="lose">Lose Weight</option>
+          <option value="gain">Gain Weight</option>
+          <option value="maintain">Maintain Weight</option>
+        </select>
+
+        <label for="diseases">Medical Conditions:</label>
+        <input type="text" id="diseases" name="diseases" placeholder="e.g. Diabetes, Hypertension">
+
+        <label for="allergies">Allergies:</label>
+        <input type="text" id="allergies" name="allergies" placeholder="e.g. Nuts, Dairy">
+        
+        <label for="restricted">Foods you avoid:</label>
+        <input type="text" id="restricted" name="restricted" placeholder="e.g. Meat, Gluten, Sugar">
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+  <script>
+   function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    sidebar.style.left = (sidebar.style.left === "0px") ? "-250px" : "0px";
+  }
+
+   document.querySelector("form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const age = document.getElementById("age").value;
+    const height = document.getElementById("height").value;
+    const weight = document.getElementById("weight").value;
+    const activity = document.getElementById("activity").value;
+    const goal = document.getElementById("goal").value;
+    const allergies = document.getElementById("allergies").value;
+    const medical = document.getElementById("diseases").value;
+    const food = document.getElementById("restricted").value;
+    
+    if (goal === "lose" && age>=12 && age<=20 &&height>=150 && height<=180 
+    && weight>=60 && weight<=95 && activity==="low"&& allergies==="nuts"
+    && medical==="diabetes" &&food==="meat") {
+      window.location.href = "lose-weight-plan1.html";
+    } 
+    else if (goal === "lose" && age>=21 && age<=50 &&height>=150 && height<=180 
+    && weight>=80 && weight<=130 && activity==="moderate"&& allergies==="nuts"
+    && medical==="diabetes" &&food==="fish") {
+      window.location.href = "lose-weight-plan2.html";
+    } 
+    else if (goal === "gain" && age>=12 && age<=20 &&height>=150 && height<=180 
+    && weight>=45 && weight<=60 && activity==="high"&& allergies==="nuts"
+    && medical==="diabetes" &&food==="meat") {
+      window.location.href = "gain-weight-plan1.html";
+    } 
+     else if (goal === "gain" && age>=21 && age<=50 &&height>=150 && height<=180 
+    && weight>=45 && weight<=60 && activity==="low"&& allergies==="nuts"
+    && medical==="diabetes" &&food==="meat") {
+      window.location.href = "gain-weight-plan2.html";
+    }
+     else if (goal === "maintain" && age>=12 && age<=20 &&height>=150 && height<=180 
+    && weight>=50 && weight<=80 && activity==="moderate"&& allergies==="nuts"
+    && medical==="diabetes" &&food==="fish") {
+      window.location.href = "maintain-weight-plan1.html";
+    }
+    else if (goal === "maintain" && age>=21 && age<=60 &&height>=150 && height<=180 
+    && weight>=50 && weight<=80 && activity==="moderate"&& allergies==="nuts"
+    && medical==="diabetes" &&food==="fish") {
+      window.location.href = "maintain-weight-plan2.html";
+    }
+
+    else {
+      alert("Please fill data.");
+    }
+  });
+</script>
+</body>
+</html>

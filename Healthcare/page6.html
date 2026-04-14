@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Water Reminder </title>
+  <style>
+body {
+  background: linear-gradient(135deg, #dff2f1, #a8edea);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  padding: 40px;
+  color: #1a1a1a;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+  color: #00796b;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+  animation: glow 2s infinite alternate;
+}
+
+
+#info {
+  font-size: 1.3em;
+  margin-bottom: 25px;
+  color: #333;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px);
+  padding: 10px 20px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cups-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.cup {
+  width: 70px;
+  height: 110px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid #90caf9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #00796b;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.cup:hover {
+  transform: scale(1.1) rotate(-2deg);
+  background-color: rgba(0, 188, 212, 0.2);
+  box-shadow: 0 10px 25px rgba(0, 188, 212, 0.3);
+}
+
+.cup.full {
+  background: linear-gradient(to top, #00bcd4, #4dd0e1);
+  color: white;
+  border-color: #00796b;
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.6);
+  transform: scale(1.05);
+}
+
+button {
+  background-color: #00796b;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.1em;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+  background-color: #004d40;
+  transform: scale(1.05);
+}
+  </style>
+</head>
+<body>
+
+  <h1>💧 Water Reminder</h1>
+  <p id="info">Loading...</p>
+  <div class="cups-container" id="cupsContainer"></div>
+  <button onclick="resetWeight()">Change Weight</button>
+
+  <script>
+    function init() {
+      let weight = localStorage.getItem("userWeight");
+
+      if (!weight) {
+        weight = prompt("Enter your weight in kg:");
+        if (!weight || isNaN(weight)) {
+          alert("Please enter a valid number.");
+          return;
+        }
+        localStorage.setItem("userWeight", weight);
+      }
+
+      const waterLiters = (weight * 0.035).toFixed(2); 
+      const cups = Math.round(waterLiters / 0.25); 
+
+      document.getElementById("info").textContent =
+        `You need about ${waterLiters} liters of water today (${cups} cups).`;
+
+      const container = document.getElementById("cupsContainer");
+      container.innerHTML = '';
+
+      for (let i = 0; i < cups; i++) {
+        const cup = document.createElement("div");
+        cup.className = "cup";
+        cup.textContent = "💧";
+        cup.addEventListener("click", () => {
+          cup.classList.toggle("full");
+        });
+        container.appendChild(cup);
+      }
+
+      setInterval(() => {
+        alert("💧 Hey! Time to drink a glass of water!");
+      }, 60 * 1000); 
+    }
+
+    function resetWeight() {
+      localStorage.removeItem("userWeight");
+      location.reload(); 
+    }
+
+    window.onload = init;
+  </script>
+
+</body>
+</html>

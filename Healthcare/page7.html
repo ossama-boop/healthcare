@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us</title>
+  <link rel="stylesheet" href="About.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1 id="myTitle">About Our Health Care System</h1>
+      <p>Your health, our priority.</p>
+    </div>
+  </header>
+
+  <section class="about-section">
+    <div class="container">
+      <h2>Who We Are</h2>
+      <p>
+        We are a dedicated team of developers and healthcare professionals aiming to
+        simplify health tracking and calorie management. Our system helps users monitor
+        their health, set goals, and achieve better well-being through technology.
+      </p>
+
+      <h2>Our Mission</h2>
+      <p>
+        To empower individuals to take control of their health with simple, smart, and
+        accessible digital tools.
+      </p>
+       <h2>Why You Should Choose Us</h2>
+      <ul id="tech-list">
+        <li>Perfect Result</li>
+        <li>Our Website Easy To Use</li>
+        <li>Built For Real Life</li>
+      </ul>
+      <h2>Technologies Used</h2>
+      <ul id="tech-list">
+        <li>HTML5 & CSS3</li>
+        <li>JavaScript</li>
+        <li>Health Data APIs </li>
+        <li>Local Storage for Saving Data</li>
+      </ul>
+     
+    </div>
+  </section>
+
+  <footer>
+    <p> &copy; 2025 Health Care System. All rights reserved.</p>
+  </footer>
+
+  <script>
+  const colors = ["red", "green", "blue", "orange", "purple"];
+    let index = 0;
+    setInterval(() => {
+      document.getElementById("myTitle").style.color = colors[index];
+      index = (index + 1) % colors.length;
+    }, 2000);
+</script>
+</body>
+</html>

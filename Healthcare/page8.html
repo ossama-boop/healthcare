@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Quiz.css" />
+    <title>nutrition-Quiz</title>
+</head>
+<body>
+    <div id="quiz-container">
+  <h2 id="question">Question text</h2>
+  <div id="answers"></div>
+  <button onclick="nextQuestion()">Next</button>
+  <p id="score"></p>
+</div>
+<script>
+    const quizData = [
+  {
+    question: "Which vitamin is mainly found in carrots?",
+    options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin B12"],
+    correct: 0
+  },
+  {
+    question: "How many calories are in 1 gram of fat?",
+    options: ["4", "7", "9", "2"],
+    correct: 2
+  },
+  {
+    question: "Which food is high in protein?",
+    options: ["Apple", "Chicken breast", "Rice", "Lettuce"],
+    correct: 1
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = quizData[currentQuestion];
+  document.getElementById("question").innerText = q.question;
+
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.options.forEach((opt, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(index);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected) {
+  const correct = quizData[currentQuestion].correct;
+  if (selected === correct) {
+    score++;
+    alert("Correct! ✅");
+  } else {
+    alert("Wrong! ❌");
+  }
+  document.getElementById("score").innerText = `Score: ${score}/${quizData.length}`;
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < quizData.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("quiz-container").innerHTML = `
+      <h2>Quiz Finished!</h2>
+      <p>Your final score is ${score} out of ${quizData.length}</p>
+    `;
+  }
+}
+
+loadQuestion(); 
+</script>
+</body>
+</html>
